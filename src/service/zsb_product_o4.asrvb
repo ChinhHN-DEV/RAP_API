@@ -1,0 +1,25 @@
+" ============================================================
+" Service Binding: ZSB_PRODUCT_O4
+" Binding Type  : OData V4 - UI  (hoặc Web API tùy consumer)
+" Service Def   : ZSD_PRODUCT
+"
+" Cách kích hoạt trong ADT:
+"   1. Mở ZSD_PRODUCT → chuột phải → New Service Binding
+"   2. Đặt tên: ZSB_PRODUCT_O4
+"   3. Binding Type: OData V4 - UI
+"   4. Click Publish → Copy endpoint URL
+"
+" Endpoint URL pattern sau khi activate:
+"   /sap/opu/odata4/sap/zsb_product_o4/srvd/sap/zsd_product/0001/
+"
+" Entity Sets:
+"   Product  →  ZC_PRODUCT
+"
+" Các thao tác hỗ trợ:
+"   GET    /Product          - Đọc danh sách sản phẩm (chỉ IsDeleted=false)
+"   GET    /Product('id')    - Đọc 1 sản phẩm
+"   POST   /Product          - Tạo sản phẩm mới
+"   PATCH  /Product('id')    - Cập nhật sản phẩm
+"   POST   /Product('id')/SoftDelete  - Xóa mềm sản phẩm
+"   POST   /Product('id')/Restore     - Khôi phục sản phẩm
+" ============================================================

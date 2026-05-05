@@ -1,0 +1,37 @@
+managed implementation in class zcl_bp_product unique;
+strict ( 2 );
+
+define behavior for ZI_PRODUCT alias Product
+persistent table ztb_product
+lock master
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+
+  " CreatedAt, LocalLastChangedAt, IsDeleted không cho phép client ghi trực tiếp
+  field ( readonly ) CreatedAt, LocalLastChangedAt, IsDeleted;
+  field ( mandatory : create ) ProductId;
+
+  " Soft delete / restore thay vì xóa vật lý
+  action ( features : instance ) SoftDelete result [1] $self;
+  action ( features : instance ) Restore    result [1] $self;
+
+  " Validations chạy khi lưu
+  validation ValidateProductId   on save { create; update; }
+  validation ValidateDescription on save { create; update; }
+
+  mapping for ztb_product corresponding
+  {
+    ProductId          = product_id;
+    Description        = description;
+    ProductType        = product_type;
+    Unit               = unit;
+    ProductGroup       = product_group;
+    Weight             = weight;
+    CreatedAt          = created_at;
+    LocalLastChangedAt = local_last_changed_at;
+    IsDeleted          = is_deleted;
+  }
+}

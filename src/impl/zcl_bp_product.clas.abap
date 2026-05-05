@@ -1,0 +1,9 @@
+CLASS zcl_bp_product DEFINITION
+  PUBLIC
+  ABSTRACT
+  FINAL
+  FOR BEHAVIOR OF zi_product.
+ENDCLASS.
+
+CLASS zcl_bp_product IMPLEMENTATION.
+ENDCLASS.

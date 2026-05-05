@@ -1,0 +1,6 @@
+@EndUserText.label: 'Access Control - Product Projection View'
+@MappingRole: true
+define role ZC_PRODUCT {
+  grant select on ZC_PRODUCT
+    where inheriting conditions from entity ZI_PRODUCT;
+}

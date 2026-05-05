@@ -1,0 +1,6 @@
+@EndUserText.label: 'Access Control - Product Interface View'
+@MappingRole: true
+define role ZI_PRODUCT {
+  grant select on ZI_PRODUCT
+    where (ProductId) = aspect pfcg_auth( Z_PRODUCT, ZPRODUCT_ID, ACTVT = '03' );
+}

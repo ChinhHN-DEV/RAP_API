@@ -1,0 +1,4 @@
+@EndUserText.label: 'Product API Service Definition'
+define service ZSD_PRODUCT {
+  expose ZC_PRODUCT as Product;
+}
